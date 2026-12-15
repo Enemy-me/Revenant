@@ -22,6 +22,21 @@
   color: inherit;
 }
 
+@mixin hover {
+
+  @media (any-hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+
+  // Клавиатурный фокус и нажатие
+  &:focus-visible,
+  &:active {
+    @content;
+  }
+}
+
 // Динамический Текст
 
 @mixin fluid-text($max-size, $min-size, $max-width: 1920px, $min-width: 1440px) {
@@ -132,3 +147,4 @@
      #{$max}
   );
 }
+
