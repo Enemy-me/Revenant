@@ -1,0 +1,134 @@
+
+
+@use "sass:math";
+@use "sass:string";
+@use "sass:meta";
+
+
+@mixin reset-link {
+  color: inherit;
+  text-decoration: none;
+
+  &:where(:hover, :focus-visible, :active, :visited) {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@mixin reset-button{
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  color: inherit;
+}
+
+// Динамический Текст
+
+@mixin fluid-text($max-size, $min-size, $max-width: 1920px, $min-width: 1440px) {
+
+  // 1. Проверяем размеры
+  @each $size in ($max-size, $min-size) {
+    $is-var: string.index("#{$size}", "var(") != null;
+
+    @if meta.type-of($size) == "number" {
+      @if math.unit($size) != "px" and math.unit($size) != "rem" {
+        @error "Font sizes must use px, rem or CSS variables.";
+      }
+    } @else if not $is-var {
+      @error "Font sizes must be numbers or CSS variables.";
+    }
+  }
+
+  // 2. Проверяем ширину экрана
+  @if meta.type-of($max-width) != "number" or meta.type-of($min-width) != "number" {
+    @error "Screen widths must be numbers.";
+  }
+
+  @if math.is-unitless($max-width) {
+    $max-width: $max-width * 1px;
+  } @else if math.unit($max-width) != "px" {
+    @error "Screen widths must use px.";
+  }
+
+  @if math.is-unitless($min-width) {
+    $min-width: $min-width * 1px;
+  } @else if math.unit($min-width) != "px" {
+    @error "Screen widths must use px.";
+  }
+
+  @if $max-width <= $min-width {
+    @error "Maximum width must be greater than minimum width.";
+  }
+
+  $width-range: $max-width - $min-width;
+
+  // 3. Определяем CSS-переменные
+  $max-is-var: string.index("#{$max-size}", "var(") != null;
+  $min-is-var: string.index("#{$min-size}", "var(") != null;
+
+  @if $max-is-var or $min-is-var {
+
+    // Fallback для браузеров без поддержки Typed Arithmetic
+    font-size: #{$min-size};
+
+    // Динамическая интерполяция
+    font-size: string.unquote(
+       "clamp(#{$min-size}, calc(#{$min-size} + (#{$max-size} - #{$min-size}) * ((100vw - #{$min-width}) / #{$width-range})), #{$max-size})"
+    );
+
+  }
+  @else {
+
+    // 4. Переводим размеры в px для расчёта
+    $max-px: $max-size;
+    $min-px: $min-size;
+
+    @if math.unit($max-size) == "rem" {
+      $max-px: math.div($max-size, 1rem) * 16px;
+    }
+
+    @if math.unit($min-size) == "rem" {
+      $min-px: math.div($min-size, 1rem) * 16px;
+    }
+
+    // 5. Рассчитываем наклон и базовый размер
+    $slope: math.div($max-px - $min-px, $width-range) * 100;
+
+    $base-px: $min-px - math.div($slope * $min-width, 100);
+
+    $base-rem: math.div($base-px, 16px) * 1rem;
+
+    // 6. Выводим адаптивный размер
+    font-size: clamp(
+       #{$min-size},
+       calc(#{$base-rem} + #{$slope}vw),
+       #{$max-size}
+    );
+  }
+}
+
+// Динамические Отступы
+
+@mixin fluid-padding($property, $max, $min, $max-screen: 1920, $min-screen: 1440) {
+
+  @if math.is-unitless($max-screen) {
+    $max-screen: $max-screen * 1px;
+  }
+
+  @if math.is-unitless($min-screen) {
+    $min-screen: $min-screen * 1px;
+  }
+
+  $slope: math.div(
+    $max - $min,
+    $max-screen - $min-screen
+  ) * 100;
+
+  $base: $min - math.div($slope * $min-screen, 100);
+
+  #{$property}: clamp(
+     #{$min},
+     calc(#{$base} + #{$slope}vw),
+     #{$max}
+  );
+}

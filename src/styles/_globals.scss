@@ -1,0 +1,22 @@
+
+@use 'extension' as *;
+
+// Глобальные Стили
+
+body{
+  line-height: var(--line_height);
+  scroll-behavior: smooth;
+
+  background-color: var(--color-Background_main);
+  color: var(--color_Secondary);
+
+}
+
+// Заголовки
+
+// Основной Текст
+
+// Hero-Header
+
+// Отступы Секций
+

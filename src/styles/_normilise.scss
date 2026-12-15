@@ -1,3 +1,6 @@
+
+@use 'extension' as *;
+
 /**
   Нормализация блочной модели
  */
@@ -142,8 +145,11 @@ a:where([class]) {
 
 a {
   text-decoration: none !important;
-  color: var(--color-white)
+  color: var(--color-white);
+
+  @include reset-link();
 }
+
 
 /**
   Курсор-рука при наведении на элемент
@@ -158,6 +164,7 @@ label {
  */
 button {
   -webkit-tap-highlight-color: transparent;
+  @include reset-button();
 }
 
 /**
