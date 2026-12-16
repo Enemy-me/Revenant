@@ -39,7 +39,7 @@
 
 // Динамический Текст
 
-@mixin fluid-text($max-size, $min-size, $max-width: 1920px, $min-width: 1440px) {
+@mixin fluid-text($max-size, $min-size, $max-width: 1920px, $min-width: 390px) {
 
   // 1. Проверяем размеры
   @each $size in ($max-size, $min-size) {
@@ -124,7 +124,7 @@
 
 // Динамические Отступы
 
-@mixin fluid-padding($property, $max, $min, $max-screen: 1920, $min-screen: 1440) {
+@mixin fluid-padding($property, $max, $min, $max-screen: 1920, $min-screen: 390) {
 
   @if math.is-unitless($max-screen) {
     $max-screen: $max-screen * 1px;

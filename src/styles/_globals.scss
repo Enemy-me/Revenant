@@ -1,5 +1,5 @@
 
-@use 'extension' as *;
+@use 'extensions' as *;
 
 // Глобальные Стили
 
@@ -10,13 +10,36 @@ body{
   background-color: var(--color-Background_main);
   color: var(--color_Secondary);
 
+
 }
 
-// Заголовки
+// Отступы Секций
 
-// Основной Текст
+section{
+  margin-bottom: var(--section-margin);
+}
 
 // Hero-Header
 
-// Отступы Секций
+h1{}
+
+// Заголовки
+
+h2{
+  @include fluid-text(var( --font_size-Title_Section),20px);
+  font-weight: 600;
+}
+
+h3{
+  @include fluid-text(var(--font_size-Title),20px);
+  font-weight: 500;
+}
+// Основной Текст
+
+span,p{
+  @include fluid-text(var(--font_size-Text),14px);
+  font-weight: 400;
+}
+
+
 

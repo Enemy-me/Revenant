@@ -6,31 +6,51 @@
 
   --color-Background_main: #0F0F0F;
   --color-Background_section: #1A1A1A;
-  --color-Background_people: #1F1F1F;
+
+   //  Контейнер + Отступы Секций
+
+  --container-padding: 10px;
+  --container-width: 1820px;
+
+  --section-margin: 120px;
+
+   // Анимации
+
+  --transition-duration: 0.2s;
 
    //  Основные цвета
 
   --color_Primary: #F9EFEC;
   --color_Secondary: #B3B3B2;
   --color_Tertiary: #676665;
-  --color_Quaternary: #81807E;
 
   --color_Accent: #CE7D63;
 
-  // Границы и Внутреннее отступы
+  // Границы,Внутреннее и Внешнее отступы
 
   --border_radius: 14px;
   --border_radius-Title_Section: 16px;
 
-  --padding-Card: 40px;
+  --border-Section: 2px solid #1f1f1f;
+  --content_inset: 20px;
 
   // Шрифты
 
   --line_height: 1.5;
 
-  --font_size-Title_Section: 3rem; // 48px
+  --font_weight-Primary: 600;
+  --font_weight-Secondary: 400;
 
-  --font_size-Text: 1.125rem; // 18px
-  --font_size-Eyebrow: 1.25rem; // 20px
+  --font_size-Title_Section: 48px;
+  --font_size-Title: 30px;
+  --font_size-Text: 18px;
 
+
+
+  //--padding-Card: 40px;
+
+
+  //--font_size-Eyebrow: 1.25rem; // 20px
+  //--color-Background_people: #1F1F1F;
+  //--color_Quaternary: #81807E;
 }

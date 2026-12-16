@@ -1,7 +1,10 @@
-@use 'extension' as *;
+
 
 .container{
+  max-width: calc(var(--container-width) + var(--container-padding) * 2);
+  padding: var(--container-padding);
 
+  margin-inline: auto;
 }
 
 .visually-hidden {
@@ -28,6 +31,6 @@
   display: none;
 
   @media (width: 768px) {
-    display: inline-block !important; // показываем на экранах меньше 768px
+    display: inline-block !important;
   }
 }

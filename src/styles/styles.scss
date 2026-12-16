@@ -1,15 +1,19 @@
 
 @use 'media';
 @use 'globals';
-@use 'mixin';
+@use 'mixins';
 @use 'fonts';
 @use 'normilise';
-@use 'extension';
+@use 'extensions';
 @use 'variables';
 @use 'utils';
 @use 'animation';
 
 
-@use 'section/header';
-@use 'section/main';
-@use 'section/footer';
+@use 'sections/header';
+
+@use 'sections/Reasons';
+@use 'sections/Services';
+@use 'sections/main';
+
+@use 'sections/footer';
